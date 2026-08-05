@@ -28,6 +28,16 @@
 
 static void signal_handler(DBusGProxy *obj, const char *msg, GtkWidget *widget)
 {
+    /* bus error on fbsd, I'm trying to figure out why */
+    /* ought to use glib macros but that requires extra configure hackery to expose them */
+    if (!msg) {
+        write(2, "xmonad-log-applet: msg is NULL\n", 32);
+        return;
+    }
+    if (!widget) {
+        write(2, "xmonad-log-applet: widget is NULL\n", 35);
+        return;
+    }
     gtk_label_set_markup(GTK_LABEL(widget), msg);
 }
 
